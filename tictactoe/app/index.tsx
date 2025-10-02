@@ -1,15 +1,42 @@
-import { Text, View } from "react-native";
+import { useState } from 'react';
 
-export default function Index() {
+
+
+function Square() {
+  const [value, setValue] = useState<string | null>(null);
+
+  function handleClick() {
+    setValue('X');
+  }
+
   return (
-    <View
-      style={{
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center",
-      }}
+    <button
+      className="square"
+      onClick={handleClick}
     >
-      <Text>Edit app/index.tsx to edit this screen.</Text>
-    </View>
+      {value}
+    </button>
+  );
+}
+
+export default function Board() {
+  return (
+    <>
+      <div className="board-row">
+        <Square />
+        <Square />
+        <Square />
+      </div>
+      <div className="board-row">
+        <Square />
+        <Square />
+        <Square />
+      </div>
+      <div className="board-row">
+        <Square />
+        <Square />
+        <Square />
+      </div>
+    </>
   );
 }
